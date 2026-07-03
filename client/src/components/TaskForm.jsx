@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import apiClient from '../api/client.js';
 
 const OPERATIONS = [
-  { value: 'UPPERCASE', label: 'Uppercase' },
-  { value: 'LOWERCASE', label: 'Lowercase' },
-  { value: 'REVERSE_STRING', label: 'Reverse String' },
-  { value: 'WORD_COUNT', label: 'Word Count' },
+  { value: 'UPPERCASE', label: 'Uppercase', icon: '⬆️' },
+  { value: 'LOWERCASE', label: 'Lowercase', icon: '⬇️' },
+  { value: 'REVERSE_STRING', label: 'Reverse String', icon: '🔁' },
+  { value: 'WORD_COUNT', label: 'Word Count', icon: '#️⃣' },
 ];
 
 export default function TaskForm({ onCreated }) {
@@ -33,26 +33,28 @@ export default function TaskForm({ onCreated }) {
 
   return (
     <div className="card">
-      <h3>New Task</h3>
+      <h3>✨ New Task</h3>
       {error && <div className="error">{error}</div>}
       <form onSubmit={handleSubmit}>
         <label>
           Task Title
-          <input value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <input placeholder="e.g. Clean up product description" value={title} onChange={(e) => setTitle(e.target.value)} required />
         </label>
         <label>
           Input Text
-          <textarea rows={4} value={inputText} onChange={(e) => setInputText(e.target.value)} required />
+          <textarea rows={4} placeholder="Paste or type the text to process..." value={inputText} onChange={(e) => setInputText(e.target.value)} required />
         </label>
         <label>
           Operation Type
           <select value={operationType} onChange={(e) => setOperationType(e.target.value)}>
             {OPERATIONS.map((op) => (
-              <option key={op.value} value={op.value}>{op.label}</option>
+              <option key={op.value} value={op.value}>{op.icon} {op.label}</option>
             ))}
           </select>
         </label>
-        <button type="submit" disabled={loading}>{loading ? 'Running...' : 'Run Task'}</button>
+        <button type="submit" disabled={loading} style={{ width: '100%' }}>
+          {loading ? 'Running...' : '▶ Run Task'}
+        </button>
       </form>
     </div>
   );

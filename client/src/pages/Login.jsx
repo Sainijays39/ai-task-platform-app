@@ -27,20 +27,24 @@ export default function Login() {
   };
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Login</h2>
+    <div className="auth-shell">
+      <div className="auth-card">
+        <div className="auth-logo">⚡</div>
+        <h2>Welcome back</h2>
+        <p>Log in to run and monitor your AI tasks.</p>
         {error && <div className="error">{error}</div>}
         <form onSubmit={handleSubmit}>
           <label>
             Email
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
           <label>
             Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </label>
-          <button type="submit" disabled={loading}>{loading ? 'Logging in...' : 'Login'}</button>
+          <button type="submit" disabled={loading} style={{ width: '100%' }}>
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
         </form>
         <p>No account? <Link to="/register">Register</Link></p>
       </div>

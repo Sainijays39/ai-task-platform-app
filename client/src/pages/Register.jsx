@@ -28,24 +28,28 @@ export default function Register() {
   };
 
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Register</h2>
+    <div className="auth-shell">
+      <div className="auth-card">
+        <div className="auth-logo">⚡</div>
+        <h2>Create your account</h2>
+        <p>Start running AI text-processing tasks in seconds.</p>
         {error && <div className="error">{error}</div>}
         <form onSubmit={handleSubmit}>
           <label>
             Name
-            <input value={name} onChange={(e) => setName(e.target.value)} required />
+            <input placeholder="Jane Doe" value={name} onChange={(e) => setName(e.target.value)} required />
           </label>
           <label>
             Email
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
           <label>
             Password (min 8 chars)
-            <input type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input type="password" placeholder="••••••••" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
           </label>
-          <button type="submit" disabled={loading}>{loading ? 'Creating account...' : 'Register'}</button>
+          <button type="submit" disabled={loading} style={{ width: '100%' }}>
+            {loading ? 'Creating account...' : 'Register'}
+          </button>
         </form>
         <p>Already have an account? <Link to="/login">Login</Link></p>
       </div>

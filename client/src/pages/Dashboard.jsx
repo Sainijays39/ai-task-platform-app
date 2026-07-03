@@ -31,10 +31,19 @@ export default function Dashboard() {
 
   return (
     <div className="container">
+      <div className="page-header">
+        <h1>Task Dashboard</h1>
+        <p>Submit text-processing jobs and watch them run in real time.</p>
+      </div>
       {error && <div className="error">{error}</div>}
-      <TaskForm onCreated={handleCreated} />
-      <h3>Your Tasks</h3>
-      <TaskList tasks={tasks} />
+      <div className="dashboard-grid">
+        <div className="sticky">
+          <TaskForm onCreated={handleCreated} />
+        </div>
+        <div>
+          <TaskList tasks={tasks} />
+        </div>
+      </div>
     </div>
   );
 }

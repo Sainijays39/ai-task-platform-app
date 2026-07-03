@@ -12,21 +12,27 @@ function PrivateRoute({ children }) {
 
 function NavBar() {
   const { user, logout } = useAuth();
+  const initial = user?.name?.charAt(0)?.toUpperCase() || '?';
+
   return (
     <nav>
-      <Link to="/" style={{ fontWeight: 700, textDecoration: 'none', color: '#1f2430' }}>
+      <Link to="/" className="brand">
+        <span className="brand-mark">⚡</span>
         AI Task Platform
       </Link>
-      <div>
+      <div className="nav-actions">
         {user ? (
           <>
-            <span style={{ marginRight: 12 }}>{user.name}</span>
-            <button onClick={logout}>Logout</button>
+            <span className="user-chip">
+              <span className="avatar">{initial}</span>
+              {user.name}
+            </span>
+            <button className="secondary" onClick={logout}>Logout</button>
           </>
         ) : (
           <>
-            <Link to="/login" style={{ marginRight: 12 }}>Login</Link>
-            <Link to="/register">Register</Link>
+            <Link className="nav-link" to="/login">Login</Link>
+            <Link className="nav-link" to="/register">Register</Link>
           </>
         )}
       </div>
